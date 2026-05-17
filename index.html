@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KALDI Wine List</title>
+<!-- 非公開・個人利用目的。公開配布しません。 -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
+:root {
+  --bg:     #F7F7F4;
+  --card:   #FFFFFF;
+  --tx1:    #222222;
+  --tx2:    #666666;
+  --tx3:    #999999;
+  --bd:     #E5E2DA;
+  --bd2:    #D0CCC4;
+  --acc:    #B08A3C;
+  --acc-l:  #F5EDD8;
+  --acc-d:  #8A6A28;
+  --red:    #8B3A3A;
+  --red-bg: #FBF0F0;
+  --red-chip: #8B3A3A;
+  --wht:    #6B8B5E;
+  --wht-bg: #F0F5EE;
+  --wht-chip: #4A6B40;
+  --rose:   #C07080;
+  --rose-bg:#FDF0F2;
+  --spark:  #4A7A8A;
+  --spark-bg:#EEF5F8;
+  --rad:    12px;
+  --rad-s:  6px;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.06);
+  --shadow-h: 0 2px 6px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.10);
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0 }
+html { scroll-behavior:smooth }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--tx1);
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width:4px; height:4px }
+::-webkit-scrollbar-track { background: var(--bg) }
+::-webkit-scrollbar-thumb { background: var(--bd2); border-radius:2px }
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--bd);
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  gap: 12px;
+}
+.site-logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tx1);
+  letter-spacing: .5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.site-logo span { color: var(--acc); }
+.header-nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 1;
+}
+.header-nav::-webkit-scrollbar { display:none }
+.header-nav a {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--tx2);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 20px;
+  transition: background .15s, color .15s;
+}
+.header-nav a:hover { background: var(--bg); color: var(--tx1) }
+.hdr-adm {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--tx2);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.hdr-adm:hover { border-color: var(--acc); color: var(--acc) }
+.hdr-adm .dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--bd2);
+  margin-right: 5px;
+  vertical-align: middle;
+  transition: background .3s;
+}
+.hdr-adm .dot.pend { background: var(--acc); box-shadow: 0 0 4px rgba(176,138,60,.5) }
+
+/* ── HERO ── */
+.hero {
+  padding: 40px 20px 32px;
+  text-align: center;
+  background: linear-gradient(180deg, #FFFEF9 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--bd);
+}
+.hero-sub {
+  font-size: 12px;
+  color: var(--tx3);
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(22px, 5vw, 36px);
+  font-weight: 600;
+  color: var(--tx1);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.hero-desc {
+  font-size: 13px;
+  color: var(--tx2);
+  max-width: 460px;
+  margin: 0 auto 20px;
+  line-height: 1.8;
+}
+.hero-counts {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hcount {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--bd);
+  color: var(--tx2);
+  background: var(--card);
+}
+
+/* ── SEARCH & FILTER ── */
+.search-area {
+  background: var(--card);
+  border-bottom: 1px solid var(--bd);
+  padding: 12px 16px;
+  position: sticky;
+  top: 52px;
+  z-index: 90;
+}
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto 10px;
+}
+.srch-box {
+  flex: 1;
+  position: relative;
+}
+.srch-box input {
+  width: 100%;
+  padding: 9px 14px 9px 36px;
+  border: 1px solid var(--bd);
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--tx1);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.srch-box input:focus {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px rgba(176,138,60,.12);
+  background: var(--card);
+}
+.srch-box input::placeholder { color: var(--tx3) }
+.srch-ico {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--tx3);
+  font-size: 14px;
+  pointer-events: none;
+}
+.srch-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--acc);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .15s;
+}
+.srch-btn:hover { background: var(--acc-d) }
+
+.filter-scroll {
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+.filter-scroll::-webkit-scrollbar { display:none }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1.5px solid var(--bd);
+  background: var(--bg);
+  color: var(--tx2);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  white-space: nowrap;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+.chip:hover { border-color: var(--acc-d); color: var(--acc-d) }
+.chip.on { background: var(--acc); border-color: var(--acc); color: #fff; font-weight: 500 }
+.chip.on-red  { background: var(--red);   border-color: var(--red);  color: #fff }
+.chip.on-wht  { background: var(--wht);   border-color: var(--wht);  color: #fff }
+.chip.on-rose { background: var(--rose);  border-color: var(--rose); color: #fff }
+.chip.on-sp   { background: var(--spark); border-color: var(--spark);color: #fff }
+#fmeta {
+  font-size: 11px;
+  color: var(--tx3);
+  padding: 6px 0 0;
+  max-width: 960px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ── SECTION ── */
+.sec {
+  padding: 32px 16px 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.sec-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--tx1);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 18px;
+  background: var(--acc);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.sec-sub {
+  font-size: 12px;
+  color: var(--tx3);
+  margin-bottom: 18px;
+  padding-left: 13px;
+}
+.divider {
+  height: 1px;
+  background: var(--bd);
+  margin: 0;
+  border: none;
+}
+
+/* ── WINE TYPE TAG ── */
+.type-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: .5px;
+  display: inline-block;
+  line-height: 1.6;
+}
+.tag-r  { background: var(--red-bg);   color: var(--red-chip) }
+.tag-w  { background: var(--wht-bg);   color: var(--wht-chip) }
+.tag-sp { background: var(--spark-bg); color: var(--spark) }
+
+/* ── CARDS GRID ── */
+.cgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.wcard {
+  background: var(--card);
+  border-radius: var(--rad);
+  border: 1px solid var(--bd);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: default;
+}
+.wcard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-h);
+}
+.wcard.hidden { display: none !important }
+
+/* card image area */
+.c-img {
+  width: 100%;
+  height: 180px;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+}
+.c-img img {
+  height: 155px;
+  width: auto;
+  max-width: 85%;
+  object-fit: contain;
+  display: block;
+  transition: transform .3s;
+}
+.wcard:hover .c-img img { transform: scale(1.04) }
+.c-img-fb {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+}
+.c-img-fb .no-img { font-size: 36px; opacity: .18 }
+.c-img-fb a {
+  font-size: 11px;
+  color: var(--acc);
+  text-decoration: none;
+  border: 1px solid var(--acc);
+  padding: 5px 12px;
+  border-radius: 20px;
+  transition: all .15s;
+}
+.c-img-fb a:hover { background: var(--acc); color: #fff }
+
+/* rank badge */
+.c-rank {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--acc);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: .3px;
+  line-height: 1.6;
+}
+/* heart btn */
+.c-heart {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  border: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--tx3);
+  transition: all .15s;
+  backdrop-filter: blur(4px);
+}
+.c-heart:hover, .c-heart.liked { color: #e05070; border-color: #e05070 }
+
+/* card body */
+.c-body {
+  padding: 12px 14px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.c-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+.c-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tx1);
+  line-height: 1.4;
+  flex: 1;
+}
+.c-taste {
+  font-size: 11px;
+  color: var(--tx2);
+  line-height: 1.5;
+}
+.c-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.taste-chip {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  color: var(--tx2);
+  white-space: nowrap;
+}
+.c-pairing {
+  font-size: 11px;
+  color: var(--tx2);
+  line-height: 1.5;
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+}
+.c-pairing .lbl {
+  font-size: 9px;
+  background: var(--acc-l);
+  color: var(--acc-d);
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-weight: 500;
+}
+.c-mood {
+  font-size: 11px;
+  color: var(--tx3);
+  line-height: 1.5;
+  padding-top: 6px;
+  border-top: 1px solid var(--bd);
+}
+.c-note {
+  font-size: 10px;
+  color: var(--acc-d);
+  font-style: italic;
+}
+.c-footer {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.c-link {
+  font-size: 11px;
+  color: var(--acc);
+  text-decoration: none;
+  transition: color .15s;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.c-link:hover { color: var(--acc-d) }
+.c-link::after { content: '↗'; font-size: 10px }
+
+/* ── TABLE ── */
+.tbl-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--rad);
+  border: 1px solid var(--bd);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+table { width:100%; border-collapse:collapse; min-width:600px; font-size:12px }
+thead th {
+  background: var(--bg);
+  color: var(--tx2);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--bd);
+  font-size: 11px;
+  letter-spacing: .3px;
+}
+tbody tr { border-bottom: 1px solid var(--bd); transition: background .12s }
+tbody tr:last-child { border-bottom: none }
+tbody tr:hover { background: var(--bg) }
+tbody tr.hidden { display: none }
+tbody td { padding: 10px 14px; vertical-align: top; color: var(--tx2); line-height: 1.5 }
+.t-rk { text-align: center; width: 52px }
+.t-rk-num { font-size: 15px; font-weight: 700; color: var(--acc); display: block }
+.t-rk-lbl { font-size: 9px; color: var(--tx3); letter-spacing: .5px }
+.t-nm { font-weight: 700; color: var(--tx1); font-size: 13px }
+.t-lk { color: var(--acc); text-decoration: none; font-size: 11px }
+.t-lk:hover { text-decoration: underline }
+
+/* ── FOOD / MOOD CARDS ── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.cat-block {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: var(--rad);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.cat-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--bd);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFEF9;
+}
+.cat-head .ei { font-size: 17px }
+.cat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--bd);
+  transition: background .12s;
+}
+.cat-item:last-child { border-bottom: none }
+.cat-item:hover { background: var(--bg) }
+.cat-num {
+  font-size: 11px;
+  font-weight: 700;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid;
+}
+.cat-num.cw { color: var(--wht); border-color: var(--wht); background: var(--wht-bg) }
+.cat-num.cr { color: var(--red); border-color: var(--red); background: var(--red-bg) }
+.cat-text { font-size: 12px; color: var(--tx2); line-height: 1.3 }
+.cat-text strong { color: var(--tx1); font-size: 10px; font-weight: 500; display: block }
+
+/* mood grid */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 10px;
+}
+.mood-row {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: var(--rad);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  transition: box-shadow .15s, transform .15s;
+}
+.mood-row:hover { transform: translateY(-1px); box-shadow: var(--shadow-h) }
+.mood-num {
+  font-size: 13px;
+  font-weight: 700;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid;
+}
+.mood-num.mw { color: var(--wht); border-color: var(--wht); background: var(--wht-bg) }
+.mood-num.mr { color: var(--red); border-color: var(--red); background: var(--red-bg) }
+.mood-body { flex: 1; min-width: 0 }
+.mood-q { font-size: 11px; color: var(--tx3); margin-bottom: 2px }
+.mood-a { font-size: 13px; font-weight: 700; color: var(--tx1); line-height: 1.3; margin-bottom: 3px }
+.mood-r { font-size: 11px; color: var(--tx2); line-height: 1.5 }
+
+/* ── PICKS ── */
+.picks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.pick-card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: var(--rad);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+}
+.pick-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-h) }
+.pick-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.pick-card.pw::before { background: linear-gradient(90deg, var(--wht), #A8C898) }
+.pick-card.pr::before { background: linear-gradient(90deg, var(--red), #C05060) }
+.pick-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.pw .pick-badge { background: var(--wht-bg); color: var(--wht-chip) }
+.pr .pick-badge { background: var(--red-bg);  color: var(--red-chip) }
+.pick-rank { font-size: 11px; color: var(--tx3); margin-bottom: 3px }
+.pick-name { font-size: 14px; font-weight: 700; color: var(--tx1); line-height: 1.3; margin-bottom: 9px }
+.pick-reason {
+  font-size: 12px;
+  color: var(--tx2);
+  line-height: 1.6;
+  padding-top: 9px;
+  border-top: 1px solid var(--bd);
+}
+.pick-summary {
+  background: #FFFEF5;
+  border: 1px solid var(--bd);
+  border-left: 3px solid var(--acc);
+  border-radius: 0 var(--rad) var(--rad) 0;
+  padding: 14px 18px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--tx2);
+  line-height: 1.8;
+}
+.pick-summary strong { color: var(--tx1) }
+
+/* ── BOTTOM NAV (mobile) ── */
+.bot-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--bd);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.bot-nav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 2px;
+  text-decoration: none;
+  color: var(--tx3);
+  font-size: 9px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .12s;
+}
+.bot-nav a:active { color: var(--acc) }
+.bni { font-size: 18px; line-height: 1 }
+
+/* ── DETAIL DRAWER ── */
+.drawer-ov {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(4px);
+  align-items: flex-end;
+  justify-content: center;
+}
+.drawer-ov.open { display: flex }
+.drawer {
+  background: var(--card);
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 24px 22px 32px;
+  position: relative;
+}
+.drawer-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--tx2);
+  transition: all .15s;
+}
+.drawer-close:hover { background: var(--bd); color: var(--tx1) }
+.drawer-img {
+  width: 100%;
+  height: 220px;
+  background: var(--bg);
+  border-radius: var(--rad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.drawer-img img {
+  height: 200px;
+  width: auto;
+  max-width: 80%;
+  object-fit: contain;
+}
+.drawer-type { margin-bottom: 6px }
+.drawer-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--tx1);
+  line-height: 1.3;
+  margin-bottom: 14px;
+  padding-right: 30px;
+}
+.drawer-section { margin-bottom: 14px }
+.drawer-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tx3);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.drawer-value {
+  font-size: 13px;
+  color: var(--tx1);
+  line-height: 1.6;
+}
+.drawer-cta {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border-radius: 30px;
+  background: var(--acc);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 18px;
+  transition: background .15s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.drawer-cta:hover { background: var(--acc-d) }
+.drawer-cta::after { content: ' ↗'; font-size: 12px }
+
+/* ── ADMIN OVERLAY ── */
+.adm-ov {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0,0,0,.5);
+  backdrop-filter: blur(6px);
+  align-items: flex-end;
+  justify-content: center;
+}
+.adm-ov.open { display: flex }
+.adm-panel {
+  background: var(--card);
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -4px 24px rgba(0,0,0,.12);
+}
+.adm-hd {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--bd);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.adm-hd h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tx1);
+}
+.adm-hd p { font-size: 11px; color: var(--tx3); margin-top: 2px }
+.adm-x {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--tx2);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: all .15s;
+}
+.adm-x:hover { background: var(--bd); color: var(--tx1) }
+.adm-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--bd);
+  flex-shrink: 0;
+}
+.adm-tab {
+  flex: 1;
+  padding: 11px;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--tx3);
+  border-bottom: 2px solid transparent;
+  transition: all .15s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.adm-tab.on { color: var(--acc); border-bottom-color: var(--acc) }
+.adm-body { overflow-y: auto; flex: 1 }
+
+/* image tab */
+.ilist { padding: 14px 16px; display: flex; flex-direction: column; gap: 9px }
+.irow {
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: var(--rad-s);
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  transition: border-color .15s;
+}
+.irow.done { border-color: var(--acc) }
+.ithumb {
+  width: 48px; height: 48px;
+  border-radius: var(--rad-s);
+  background: var(--card);
+  border: 1px solid var(--bd);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: var(--tx3);
+}
+.ithumb img { width: 100%; height: 100%; object-fit: contain }
+.iinfo { flex: 1; min-width: 0 }
+.irk { font-size: 10px; color: var(--tx3); margin-bottom: 1px }
+.inm { font-size: 12px; font-weight: 700; color: var(--tx1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.ist { font-size: 10px; color: var(--tx3) }
+.ist.ok { color: var(--acc) }
+.iacts { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; flex-shrink: 0 }
+.iubtn {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--tx2);
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.iubtn:hover { border-color: var(--acc); color: var(--acc) }
+.idel {
+  background: none; border: none;
+  color: var(--tx3); font-size: 10px;
+  cursor: pointer; padding: 2px 4px;
+  transition: color .15s;
+}
+.idel:hover { color: #c05050 }
+
+/* entry form */
+.eform { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px }
+.efrow { display: flex; flex-direction: column; gap: 5px }
+.efrow label { font-size: 11px; color: var(--tx3); font-weight: 500; letter-spacing: .3px }
+.efrow input, .efrow select, .efrow textarea {
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: var(--rad-s);
+  color: var(--tx1);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+.efrow input:focus, .efrow select:focus, .efrow textarea:focus {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px rgba(176,138,60,.1);
+  background: var(--card);
+}
+.efrow textarea { resize: vertical; min-height: 60px; line-height: 1.6 }
+.efrow select option { background: var(--card) }
+.ef-img-area { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.ef-preview {
+  width: 58px; height: 58px;
+  border-radius: var(--rad-s);
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--tx3); flex-shrink: 0;
+}
+.ef-preview img { width: 100%; height: 100%; object-fit: contain }
+.ef-pick {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--tx2);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all .15s;
+}
+.ef-pick:hover { border-color: var(--acc); color: var(--acc) }
+.ef-btns { display: flex; gap: 8px; justify-content: flex-end; padding-top: 4px }
+.ef-save {
+  padding: 9px 24px;
+  border-radius: 22px;
+  border: none;
+  background: var(--acc);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: background .15s;
+}
+.ef-save:hover { background: var(--acc-d) }
+.ef-cancel {
+  padding: 9px 16px;
+  border-radius: 22px;
+  border: 1px solid var(--bd);
+  background: transparent;
+  color: var(--tx2);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all .15s;
+}
+.ef-cancel:hover { border-color: var(--bd2); color: var(--tx1) }
+
+.adm-ft {
+  padding: 11px 18px;
+  border-top: 1px solid var(--bd);
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.adm-note { font-size: 10px; color: var(--tx3); line-height: 1.5 }
+.adm-clr {
+  padding: 6px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--bd);
+  background: transparent;
+  color: var(--tx3);
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all .15s;
+}
+.adm-clr:hover { border-color: #c05050; color: #c05050 }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 28px 16px;
+  font-size: 11px;
+  color: var(--tx3);
+  border-top: 1px solid var(--bd);
+  background: var(--card);
+  line-height: 1.8;
+}
+footer a { color: var(--tx3); text-decoration: none }
+footer a:hover { color: var(--acc) }
+.pvt { font-size: 10px; color: var(--bd2); margin-top: 6px }
+
+.hfile { display: none }
+
+/* ── SEP ── */
+.sep-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  max-width: 960px;
+  margin: 8px auto 0;
+}
+.sep-line { flex: 1; height: 1px; background: var(--bd) }
+.sep-lbl { font-size: 10px; color: var(--tx3); letter-spacing: 2px; text-transform: uppercase; white-space: nowrap }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px) {
+  .picks-grid, .mood-grid { grid-template-columns: 1fr }
+  .cat-grid { grid-template-columns: 1fr }
+}
+@media(max-width:600px) {
+  body { padding-bottom: 64px }
+  .site-header { height: 48px }
+  .header-nav { display: none }
+  .search-area { top: 48px }
+  .bot-nav { display: flex }
+  .hero { padding: 28px 16px 22px }
+  .hero h1 { font-size: 22px }
+  .hero-desc { font-size: 12px }
+  .sec { padding: 24px 12px 18px }
+
+  /* スワイプカード */
+  .cgrid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -12px;
+    padding: 4px 12px 12px;
+  }
+  .cgrid::-webkit-scrollbar { display: none }
+  .wcard { flex: 0 0 185px; scroll-snap-align: start }
+  .c-img { height: 155px; padding: 10px }
+  .c-img img { height: 132px }
+  .c-body { padding: 10px 12px 12px; gap: 6px }
+  .c-name { font-size: 12px }
+  .c-taste { font-size: 10px }
+  .swipe-hint {
+    display: flex !important;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: var(--tx3);
+    margin-bottom: 10px;
+  }
+  .sw-arr { animation: nudge 1.6s infinite; display: inline-block }
+  @keyframes nudge { 0%,100%{transform:translateX(0)} 50%{transform:translateX(5px)} }
+
+  /* テーブル → カードリスト */
+  .tbl-wrap { border: none; background: transparent; box-shadow: none }
+  table { min-width: unset }
+  thead { display: none }
+  tbody tr {
+    display: flex !important;
+    flex-direction: column;
+    gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: var(--rad);
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+  tbody tr.hidden { display: none !important }
+  tbody td { padding: 0; border: none; display: block }
+  tbody td.t-rk { display: flex !important; align-items: center; gap: 8px; margin-bottom: 3px; width: auto; text-align: left }
+  .t-rk-num { font-size: 16px; display: inline }
+  .t-rk-lbl { font-size: 9px; padding: 2px 7px; border-radius: 10px; background: var(--bg); display: inline }
+  tbody td.t-nm { font-size: 13px; margin-bottom: 3px }
+  tbody td:nth-child(3),
+  tbody td:nth-child(4),
+  tbody td:nth-child(5) { font-size: 11px; color: var(--tx3); line-height: 1.5 }
+  tbody td:nth-child(6) { margin-top: 5px }
+
+  .sep-block { padding: 0 12px }
+}
+@media(max-width:380px) { .wcard { flex: 0 0 168px } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="site-logo">KALDI <span>Wine</span> List</div>
+  <nav class="header-nav">
+    <a href="#s-cards">ワイン一覧</a>
+    <a href="#s-table">一覧表</a>
+    <a href="#s-food">料理別</a>
+    <a href="#s-mood">気分別</a>
+    <a href="#s-picks">迷ったら</a>
+  </nav>
+  <button class="hdr-adm" onclick="openAdm()">
+    <span class="dot" id="fabDot"></span>管理
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-sub">KALDI COFFEE FARM — WINE GUIDE</p>
+  <h1>カルディのワインを<br>気分とペアリングで選ぶ</h1>
+  <p class="hero-desc">白ワイン1〜25位・赤ワイン（セット除く15本）を、味の方向性・合わせる料理・今日の気分で整理しました。</p>
+  <div class="hero-counts">
+    <span class="hcount">🥂 白ワイン 25本</span>
+    <span class="hcount">🍷 赤ワイン 15本</span>
+    <span class="hcount">🍽️ 料理別</span>
+    <span class="hcount">💭 気分別</span>
+  </div>
+</section>
+
+<!-- SEARCH & FILTER -->
+<div class="search-area">
+  <div class="search-row">
+    <div class="srch-box">
+      <span class="srch-ico">🔍</span>
+      <input type="text" id="srchQ" placeholder="ワイン名・味・料理・気分で検索…" oninput="doSearch()">
+    </div>
+    <button class="srch-btn" onclick="doSearch()">🔍</button>
+  </div>
+  <div class="filter-scroll">
+    <button class="chip on" data-f="all" onclick="setChip(this,'all')">すべて</button>
+    <button class="chip" data-f="r"   onclick="setChip(this,'r')">🍷 赤ワイン</button>
+    <button class="chip" data-f="w"   onclick="setChip(this,'w')">🥂 白ワイン</button>
+    <button class="chip" data-f="sweet" onclick="setChip(this,'sweet')">🍬 甘口</button>
+    <button class="chip" data-f="dry"   onclick="setChip(this,'dry')">🍋 辛口</button>
+    <button class="chip" data-f="meat"  onclick="setChip(this,'meat')">🥩 肉に合う</button>
+    <button class="chip" data-f="fish"  onclick="setChip(this,'fish')">🐟 魚に合う</button>
+    <button class="chip" data-f="cheese"onclick="setChip(this,'cheese')">🧀 チーズに合う</button>
+    <button class="chip" data-f="easy"  onclick="setChip(this,'easy')">🏠 家飲み向け</button>
+  </div>
+  <span id="fmeta"></span>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bot-nav">
+  <a href="#s-cards" onclick="setChip(document.querySelector('[data-f=all]'),'all')"><span class="bni">🍶</span>全て</a>
+  <a href="#s-cards" onclick="setChip(document.querySelector('[data-f=r]'),'r')"><span class="bni">🍷</span>赤</a>
+  <a href="#s-cards" onclick="setChip(document.querySelector('[data-f=w]'),'w')"><span class="bni">🥂</span>白</a>
+  <a href="#s-food"><span class="bni">🍽️</span>料理</a>
+  <a href="#s-mood"><span class="bni">💭</span>気分</a>
+  <a href="#s-picks"><span class="bni">⭐</span>迷ったら</a>
+  <a href="#" onclick="openAdm();return false"><span class="bni">⚙</span>管理</a>
+</nav>
+
+<!-- CARDS -->
+<section class="sec" id="s-cards">
+  <div class="sec-title">ワイン一覧<span style="font-size:12px;font-weight:400;color:var(--tx3);font-family:'Noto Sans JP'" id="ccount"></span></div>
+  <p class="sec-sub">白25本＋赤15本 — カードをタップで詳細</p>
+  <div class="swipe-hint" style="display:none"><span class="sw-arr">→</span> 横スワイプでスクロール</div>
+  <div class="cgrid" id="cardsGrid"></div>
+</section>
+
+<div class="sep-block"><div class="sep-line"></div><div class="sep-lbl">一覧表</div><div class="sep-line"></div></div>
+
+<!-- TABLE -->
+<section class="sec" id="s-table">
+  <div class="sec-title">一覧表</div>
+  <p class="sec-sub">全ワインの早見表</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th class="t-rk">No.</th>
+        <th>ワイン名</th>
+        <th>味の方向性</th>
+        <th>料理・おつまみ</th>
+        <th>気分</th>
+        <th>↗</th>
+      </tr></thead>
+      <tbody id="tBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="sep-block"><div class="sep-line"></div><div class="sep-lbl">料理別</div><div class="sep-line"></div></div>
+
+<!-- FOOD -->
+<section class="sec" id="s-food">
+  <div class="sec-title">料理別おすすめ</div>
+  <p class="sec-sub">今日の食事から探す</p>
+  <div class="cat-grid" id="foodGrid"></div>
+</section>
+
+<div class="sep-block"><div class="sep-line"></div><div class="sep-lbl">気分別</div><div class="sep-line"></div></div>
+
+<!-- MOOD -->
+<section class="sec" id="s-mood">
+  <div class="sec-title">気分別おすすめ</div>
+  <p class="sec-sub">今日はどんな日？</p>
+  <div class="mood-grid" id="moodGrid"></div>
+</section>
+
+<div class="sep-block"><div class="sep-line"></div><div class="sep-lbl">迷ったら</div><div class="sep-line"></div></div>
+
+<!-- PICKS -->
+<section class="sec" id="s-picks">
+  <div class="sec-title">迷ったらこれ</div>
+  <p class="sec-sub">白5本・赤5本 — 役割別おすすめ</p>
+  <div class="picks-grid" id="picksGrid"></div>
+  <div class="pick-summary">
+    <strong>赤のまとめ：</strong>迷ったら <strong>レッドウッド</strong>・<strong>キャンティ</strong>・<strong>ピノ・ノワール</strong>の3本が使いやすい。濃厚な料理を合わせるなら <strong>トンマージ</strong> や <strong>サレント・ロッソ・パッシート</strong> も◎
+  </div>
+</section>
+
+<!-- DETAIL DRAWER -->
+<div class="drawer-ov" id="drawerOv" onclick="drawerOvCk(event)">
+  <div class="drawer" id="drawerContent"></div>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div class="adm-ov" id="admOv" onclick="admOvCk(event)">
+  <div class="adm-panel">
+    <div class="adm-hd">
+      <div><h3>ワイン管理</h3><p>画像登録・新規追加・一覧確認</p></div>
+      <div class="adm-x" onclick="closeAdm()">✕</div>
+    </div>
+    <div class="adm-tabs">
+      <div class="adm-tab on" onclick="showTab(0,this)">📷 画像登録</div>
+      <div class="adm-tab" onclick="showTab(1,this)">➕ 新規追加</div>
+      <div class="adm-tab" onclick="showTab(2,this)">✏️ 一覧確認</div>
+    </div>
+    <div class="adm-body">
+      <div id="tab0" class="ilist"></div>
+      <div id="tab1" style="display:none">
+        <div class="eform">
+          <div class="efrow"><label>種類</label>
+            <select id="ef-type"><option value="w">🥂 白ワイン</option><option value="r">🍷 赤ワイン</option></select>
+          </div>
+          <div class="efrow"><label>ランキング順位（数字）</label>
+            <input type="number" id="ef-rank" placeholder="例: 26" min="1">
+          </div>
+          <div class="efrow"><label>ワイン名</label>
+            <input type="text" id="ef-name" placeholder="例: シャトー○○">
+          </div>
+          <div class="efrow"><label>公式ページURL</label>
+            <input type="url" id="ef-url" placeholder="https://www.kaldi.co.jp/...">
+          </div>
+          <div class="efrow"><label>味の方向性</label>
+            <input type="text" id="ef-taste" placeholder="例: 果実味・酸味・ミネラル">
+          </div>
+          <div class="efrow"><label>合わせる料理・おつまみ</label>
+            <textarea id="ef-pairing" placeholder="例: ステーキ、チーズ、生ハム…"></textarea>
+          </div>
+          <div class="efrow"><label>気分・シーン</label>
+            <textarea id="ef-mood" placeholder="例: 今日はちょっと贅沢に飲みたい日"></textarea>
+          </div>
+          <div class="efrow"><label>ひとこと（任意）</label>
+            <input type="text" id="ef-note" placeholder="例: 和食にも合わせやすい万能枠">
+          </div>
+          <div class="efrow"><label>商品画像</label>
+            <div class="ef-img-area">
+              <div class="ef-preview" id="ef-prev">🍾</div>
+              <button class="ef-pick" onclick="document.getElementById('ef-file').click()">📷 画像を選ぶ</button>
+              <input type="file" id="ef-file" accept="image/*" class="hfile" onchange="efPrev(event)">
+            </div>
+          </div>
+          <div class="ef-btns">
+            <button class="ef-cancel" onclick="efReset()">リセット</button>
+            <button class="ef-save" onclick="efSave()">追加する</button>
+          </div>
+        </div>
+      </div>
+      <div id="tab2" style="display:none">
+        <div class="ilist" id="editList"></div>
+      </div>
+    </div>
+    <div class="adm-ft">
+      <p class="adm-note">データはブラウザのlocalStorageに保存されます</p>
+      <button class="adm-clr" onclick="clearAll()">追加データ全削除</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>KALDI Wine List — ペアリング＆気分別ガイド</p>
+  <p>商品情報・画像: <a href="https://www.kaldi.co.jp/" target="_blank">カルディコーヒーファーム公式サイト</a></p>
+  <p class="pvt">// 非公開・個人利用目的で作成</p>
+</footer>
+
+<script>
+/* ================================================================
+  DATA
+================================================================ */
+const WB=[
+  {rank:1,name:"ロンジェヴィティ シャルドネ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/0081054997089?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/ake/0081054997089sake_M_6m.jpg",taste:"樽感・バター感・濃厚シャルドネ",pairing:"ローストチキン、グラタン、クリームパスタ、カマンベール、ナッツ",mood:"今日はちょっと贅沢に飲みたい／こってり料理と合わせたい",tags:["rich","cheese","meat"]},
+  {rank:2,name:"ファレスコ ウンブリア・ビアンコ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8028003002281?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/ake/8028003002281sake_M_11m.jpg",taste:"柑橘・ミネラル・辛口イタリア白",pairing:"ペペロンチーノ、魚介パスタ、タコのマリネ、白身魚、オリーブ",mood:"何を食べるか決まっていない／万能に合わせたい",tags:["dry","fish","easy"]},
+  {rank:3,name:"レッドウッド シャルドネ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/0081054614405?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/ake/0081054614405sake_M_6m.jpg",taste:"軽めの樽感・デイリー系白",pairing:"唐揚げ、ポテサラ、ツナマヨ、チキンソテー、クリームチーズ",mood:"家飲みで気軽に飲みたい／コンビニ惣菜と合わせたい",tags:["easy","meat"]},
+  {rank:4,name:"マノワール・グリニョン シャルドネ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/3700619347172?sFlg=2",img:"",taste:"洋梨・バニラ・リッチ系",pairing:"鮭のムニエル、鶏肉のクリーム煮、チーズリゾット、きのこパスタ",mood:"料理としっかり合わせたい／クリーム系を食べたい",tags:["rich","fish","cheese"]},
+  {rank:5,name:"チャオ ピノ・グリージョ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8033116406789?sFlg=2",img:"",taste:"白桃・メロン・軽やか",pairing:"生ハム、モッツァレラ、カプレーゼ、オリーブ、塩焼き鳥",mood:"生ハムやチーズで軽く飲みたい／女子会・軽い宅飲み",tags:["easy","cheese"]},
+  {rank:6,name:"ミルトンパーク シャルドネ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/0853065000672?sFlg=2",img:"",taste:"果実味・ナッツ感・万能型",pairing:"シーフード、アジアン料理、鶏肉、パスタ、白カビチーズ",mood:"少しコクがありつつ幅広く合わせたい／アジアン料理と飲みたい",tags:["fish","cheese","easy"]},
+  {rank:7,name:"ジョゼフ・ドラーテン ツェラー・シュヴァルツェ・カッツ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/4006921010865?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/865/4006921010865_M_1m.jpg",taste:"やや甘口・桃・柑橘",pairing:"生ハム、フルーツ、クリームチーズ、照り焼き、エビチリ",mood:"甘口でリラックスしたい／疲れていて癒されたい",tags:["sweet","cheese"]},
+  {rank:8,name:"アンリ・エーラール ゲヴュルツトラミネール レゼルヴ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/3322726805187?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/187/3322726805187_M_1m.jpg",taste:"華やか・香り強め・アロマ系",pairing:"中華、エスニック、カレー、よだれ鶏、ブルーチーズ",mood:"中華やエスニックに合わせたい／香りの強いワインを楽しみたい",tags:["dry","cheese","meat"]},
+  {rank:9,name:"ヴィッラ・デ・クロ ピクプール・ド・ピネ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/3211200309740?sFlg=2",img:"",taste:"酸味・塩味・ミネラル",pairing:"牡蠣、あさり、ムール貝、刺身、カルパッチョ、タコ",mood:"魚介を食べる気分／さっぱり洒落た食事にしたい",tags:["dry","fish"]},
+  {rank:10,name:"ムーンライト・ベイ ソーヴィニヨン・ブラン",url:"https://www.kaldi.co.jp/ec/pro/disp/1/6009710582732?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/732/6009710582732_M_1m.jpg",taste:"爽やか・ハーブ・柑橘",pairing:"サラダ、白身魚、海老、アスパラ、レモンパスタ",mood:"さっぱり爽やかに飲みたい／野菜やハーブ系と合わせたい",tags:["dry","fish","easy"]},
+  {rank:11,name:"クラウス・カイザー ミュラー・トゥルガウ ナーエ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/4006921702098?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/098/4006921702098_M_2m.jpg",taste:"爽やか・青リンゴ・やや辛口",pairing:"グリーンサラダ、白身魚、塩焼き鳥、カマンベール、ハーブソーセージ",mood:"軽めに飲みたい／白身魚や鶏肉と合わせたい",tags:["dry","fish","cheese"]},
+  {rank:12,name:"マノワール・グリニョン ソーヴィニヨン・ブラン",url:"https://www.kaldi.co.jp/ec/pro/disp/1/3700619310190?sFlg=2",img:"",taste:"辛口・柑橘・爽快系",pairing:"カプレーゼ、魚介マリネ、海老とアボカド、レモンチキン",mood:"サラダや野菜系で軽く飲みたい／柑橘感を楽しみたい",tags:["dry","fish"]},
+  {rank:13,name:"ジーベンシュタイン シャルドネ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/4041584012887?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/887/4041584012887_M_1m.jpg",taste:"辛口シャルドネ・すっきりめ",pairing:"チキンソテー、白身魚のムニエル、グラタン、きのこパスタ",mood:"シャルドネを軽めに楽しみたい／洋食と合わせたい",tags:["dry","fish","meat"]},
+  {rank:14,name:"ソアヴェ テッレ・ディ・テッロッサ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8033772781244?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/244/8033772781244_M_1m.jpg",taste:"黄桃・リンゴ・アーモンドの苦味",pairing:"タコのマリネ、アクアパッツァ、カプレーゼ、塩焼き鳥、オリーブ",mood:"イタリア気分で飲みたい／魚介と前菜を楽しみたい",tags:["dry","fish"]},
+  {rank:15,name:"エスプリ・ソレイユ サマーブレンド",url:"https://www.kaldi.co.jp/ec/pro/disp/1/3700619345673?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/673/3700619345673_M_5m.jpg",taste:"グレープフルーツ・レモン・ハーブ",pairing:"サラダ、レモンパスタ、海老、白身魚、タコス、ハーブチキン",mood:"夏っぽく爽快に飲みたい／軽快な料理と合わせたい",tags:["dry","fish","easy"]},
+  {rank:16,name:"ボジオ アスティ ドルチェ ハーフ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8032793970514?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/514/8032793970514_M_1m.jpg",taste:"甘口・白泡・華やか",pairing:"フルーツ、ショートケーキ、チーズケーキ、ドライフルーツ、軽めのチーズ",mood:"デザート感覚で飲みたい／友達とワイワイ飲みたい",tags:["sweet","easy"]},
+  {rank:17,name:"アルテラ スペシャル レゼルヴ シャルドネ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/7804320531369?sFlg=2",img:"",taste:"チリ系・果実味・コク",pairing:"ローストチキン、サーモン、海老グラタン、クリームパスタ、ホタテバター",mood:"コクのある白を飲みたい／クリーム系やバター系に合わせたい",tags:["rich","fish","meat"]},
+  {rank:18,name:"ミステラ・モスカテル・トゥリス",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8412142002412?sFlg=2",img:"",taste:"甘口・マスカット系",pairing:"ブルーチーズ、ナッツ、ドライいちじく、チーズケーキ、バニラアイス",mood:"チーズやナッツで夜にゆっくり飲みたい／食後に甘く飲みたい",tags:["sweet","cheese"]},
+  {rank:19,name:"ほっと一息♪甘口ワイン 厳選3本セット",url:"https://www.kaldi.co.jp/ec/pro/disp/1/2600000001406?sFlg=2",img:"",taste:"甘口ワインセット",pairing:"フルーツ、チーズ、ドライフルーツ、ナッツ、チョコ、デザート",mood:"甘口ワインをいろいろ試したい／ワイン初心者にも出しやすい",tags:["sweet","easy"]},
+  {rank:20,name:"ワインで旅するイタリア 厳選5本セット",url:"https://www.kaldi.co.jp/ec/pro/disp/1/2600000001376?sFlg=2",img:"",taste:"イタリアワインセット",pairing:"ピザ、トマトパスタ、カプレーゼ、生ハム、サラミ、ラザニア",mood:"ピザ・パスタで飲みたい／イタリア料理に合わせたい",tags:["dry","meat","easy"]},
+  {rank:21,name:"ヴィーニャ・レイダ レセルバ ソーヴィニヨン・ブラン",url:"https://www.kaldi.co.jp/ec/pro/disp/1/7804315007237?sFlg=2",img:"",taste:"チリ系・ハーブ・柑橘",pairing:"セビーチェ、海老、アスパラ、ハーブチキン、グリーンサラダ",mood:"海老・アボカド・アスパラ系が食べたい／爽やかな辛口を飲みたい",tags:["dry","fish"]},
+  {rank:22,name:"レ グラニティエール ブラン",url:"https://www.kaldi.co.jp/ec/pro/disp/1/3272590049074?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/074/3272590049074_M_4m.jpg",taste:"フレッシュ・フルーティ",pairing:"シーフードサラダ、白身魚、鶏むね肉、生ハム、クリームチーズ",mood:"白身魚や鶏むねで軽めに飲みたい／前菜と合わせたい",tags:["dry","fish","easy"]},
+  {rank:23,name:"チャカナ・ワインズ フローラル トロンテス",url:"https://www.kaldi.co.jp/ec/pro/disp/1/7798036080331?sFlg=2",img:"",taste:"花の香り・アロマティック",pairing:"タイ料理、生春巻き、パクチー料理、よだれ鶏、スパイスチキン",mood:"タイ料理・パクチー系の気分／香りのある料理と合わせたい",tags:["dry","meat"]},
+  {rank:24,name:"ボルゴ・サヴァイアン オレンジワイン マサレ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8050617020603?sFlg=2",img:"",taste:"オレンジワイン・渋み・旨味",pairing:"生ハム、サラミ、ローストポーク、餃子、春巻き、きのこソテー",mood:"ちょっと変わった白を飲みたい／ワイン好きっぽい選び方をしたい",tags:["dry","meat"]},
+  {rank:25,name:"プリンチペ・ディ・グラナテイ グリッロ オーガニック",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8032535743642?sFlg=2",img:"",taste:"シチリア白・果実味・ミネラル",pairing:"魚介パスタ、イワシ、アクアパッツァ、カポナータ、レモンチキン",mood:"シチリアっぽく魚介と飲みたい／レモンとオリーブオイル系の料理に",tags:["dry","fish"]}
+];
+const RB=[
+  {rank:1,name:"レッドウッド カベルネ・ソーヴィニヨン",url:"https://www.kaldi.co.jp/ec/pro/disp/1/0081054614351?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/ake/0081054614351sake_M_6m.jpg",taste:"果実味・酸味・渋みのバランス型。カシス、ブラックベリー系。",pairing:"ハンバーグ、ソーセージ、照り焼き、味噌炒め、牛丼",mood:"何も考えず失敗したくない日。万能な赤ワインが欲しい日。",note:"和食にも合わせやすい万能枠",tags:["dry","meat","easy"]},
+  {rank:2,name:"ファレスコ ウンブリア・メルロー",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8028003002298?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/ake/8028003002298sake_M_11m.jpg",taste:"プラム、ベリー、バニラ。滑らかな渋み、樽熟成のまろやかさ。",pairing:"ミートソース、ラザニア、ローストポーク、デミグラスハンバーグ",mood:"デミグラス・煮込み料理を食べたい日。",note:"柔らかい肉料理や洋食に合わせやすい",tags:["dry","meat"]},
+  {rank:3,name:"ジャッド・ド・フルール・ド・リース",url:"https://www.kaldi.co.jp/ec/pro/disp/1/3760097500001?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/001/3760097500001_M_2m.jpg",taste:"黒系果実、リコリス、熟成感。シルキーなタンニン。",pairing:"ステーキ、ビーフシチュー、ローストビーフ、牛肉の赤ワイン煮",mood:"今日は肉を食べるぞ、という気分の日。",note:"牛肉料理と合わせたいしっかり系赤",tags:["dry","meat","rich"]},
+  {rank:5,name:"シャトー・ヴュー・ムーラン・ノワール",url:"https://www.kaldi.co.jp/ec/pro/disp/1/3593021221976?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/976/3593021221976_M_2m.jpg",taste:"ボルドー系。ブラックチェリー、プラム、カカオ。",pairing:"牛ステーキ、ビーフシチュー、ラムチョップ、デミグラスソース料理",mood:"ボルドーっぽい王道感が欲しい日。",note:"カカオ感があるので濃いソースの肉料理に",tags:["dry","meat","rich"]},
+  {rank:6,name:"ソル・デ・ベラーノ サングリア",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8412276956172?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/172/8412276956172_M_1m.jpg",taste:"ベリー、ラズベリー、バニラ、カラメル。甘めでフルーティ。",pairing:"生ハム、チーズ、フルーツ、ナッツ、チョコ、スパイス系おつまみ",mood:"甘めで楽しく飲みたい日。気軽な宅飲みの日。",note:"ソーダ割りならタコスや唐揚げにも",tags:["sweet","easy","cheese"]},
+  {rank:7,name:"ピローヴァノ サレント・ロッソ・パッシート",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8000013023647?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/647/8000013023647_M_4m.jpg",taste:"陰干しブドウ由来の凝縮感。フルボディでしっかりしたタンニン。",pairing:"焼肉、スペアリブ、すき焼き、濃いめのトマト煮込み、ブルーチーズ",mood:"濃い味の料理とガツンと合わせたい日。",note:"甘濃い味付けに強い赤ワイン",tags:["dry","meat","rich","cheese"]},
+  {rank:9,name:"ポッジョ・ボネッリ キャンティ・イル・パッジオ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8029412100018?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/ake/8029412100018sake_M_7m.jpg",taste:"サンジョベーゼ主体。果実味、酸、タンニンのバランス型。",pairing:"トマトソース料理、ラヴィオリ、マルゲリータ、白カビ系チーズ",mood:"イタリアンを食べる日。",note:"パスタやピザに合わせたい王道イタリア赤",tags:["dry","meat","cheese","easy"]},
+  {rank:10,name:"ブリガルダーラ ヴァルポリチェッラ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8032610361020?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/ake/8032610361020sake_M_2m.jpg",taste:"赤系果実、バラ、軽快でチャーミング。酸がきれい。",pairing:"鶏肉、豚肉料理、焼き鳥塩、ポークソテー、サラミ、軽めのトマトパスタ",mood:"仕事終わりに気軽に飲みたい日。",note:"重すぎず、疲れている日でも飲みやすい",tags:["dry","meat","easy"]},
+  {rank:11,name:"チャオ プリミティーヴォ メルロー",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8033116400015?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/015/8033116400015_M_1m.jpg",taste:"ベリー、チェリー、コーヒー、スパイス。柔らかくやや豊か。",pairing:"BBQ、ピザ、ミートボール、チリコンカン、タンドリーチキン",mood:"BBQ・アウトドア・ラフ飲みの日。",note:"紙パックで気軽。アウトドア飯にも",tags:["dry","meat","easy"]},
+  {rank:12,name:"ミルトンパーク シラーズ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/0853065000689?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/689/0853065000689_M_1m.jpg",taste:"熟したプラム、ベリー、スパイス。柔らかいタンニン。",pairing:"赤身肉、ハンバーグ、白カビ系チーズ、ハード系チーズ",mood:"チーズやおつまみ中心で飲みたい日。",note:"肉とチーズに合わせやすい安定感",tags:["dry","meat","cheese"]},
+  {rank:13,name:"トンマージ グラティッチョ・アパッショナート・ロッソ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8004645458105?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/105/8004645458105_M_1m.jpg",taste:"赤黒ベリー、スパイシー、凝縮感とコク。アパッシメント製法。",pairing:"煮込みハンバーグ、牛すじ煮込み、ラグーパスタ、ローストビーフ",mood:"ちょっと贅沢な家飲みにしたい日。",note:"普通の家飲みを少し格上げできる濃厚タイプ",tags:["dry","meat","rich","cheese"]},
+  {rank:14,name:"ラフート カベルネ・ソーヴィニヨン",url:"https://www.kaldi.co.jp/ec/pro/disp/1/3700619351537?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/537/3700619351537_M_1m.jpg",taste:"プラム、ダークチェリー、カシス、シナモン、チョコ。",pairing:"豚の角煮、ハンバーグ、牛肉の甘辛炒め、チョコ系デザート",mood:"甘辛い和食に合わせたい日。",note:"照り焼きや角煮にハマる甘スパイス感",tags:["dry","meat"]},
+  {rank:15,name:"フォレストヴィル ピノ・ノワール",url:"https://www.kaldi.co.jp/ec/pro/disp/1/0081054004565?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/565/0081054004565_M_4m.jpg",taste:"チェリー、ストロベリー、プラム。穏やかなタンニン。冷やし可。",pairing:"鶏の照り焼き、鴨、ローストチキン、鮭のムニエル、きのこソテー",mood:"軽めの赤を冷やして飲みたい日。",note:"魚や鶏にも寄せやすい軽やかな赤",tags:["dry","fish","meat","easy"]},
+  {rank:16,name:"サン・パトリニャーノ アウレンテ・ロッソ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8022467101108?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/108/8022467101108_M_1m.jpg",taste:"ラズベリー、クランベリー、バニラ、レッドペッパー。エレガント。",pairing:"生ハム、サラミ、ポークグリル、トマト煮込み、きのこリゾット",mood:"ちょっと上品に飲みたい日。",note:"酸と樽感のバランスがよく幅広い料理に",tags:["dry","meat","cheese"]},
+  {rank:18,name:"ヌラーゲ・スープラモンテ カンノナウ・ディ・サルデーニャ",url:"https://www.kaldi.co.jp/ec/pro/disp/1/8000013001010?sFlg=2",img:"https://www.kaldi.co.jp/ec/img/010/8000013001010_M_1m.jpg",taste:"ラズベリー、ブルーベリー、チェリー、ハーブ。ジューシー。",pairing:"ラム、ハーブチキン、サルシッチャ、トマト系パスタ、グリル野菜",mood:"地中海っぽい料理と飲みたい日。",note:"ドライハーブ感があり、ラムやグリルに◎",tags:["dry","meat"]}
+];
+const FW=[
+  {icon:"🧀",title:"グラタン・クリームパスタ・チーズ系",items:[{r:1,t:"w"},{r:4,t:"w"},{r:13,t:"w"},{r:17,t:"w"}]},
+  {icon:"🦪",title:"魚介・カルパッチョ・貝類",items:[{r:9,t:"w"},{r:10,t:"w"},{r:14,t:"w"},{r:21,t:"w"},{r:25,t:"w"}]},
+  {icon:"🥩",title:"生ハム・前菜・カプレーゼ",items:[{r:5,t:"w"},{r:11,t:"w"},{r:12,t:"w"},{r:22,t:"w"}]},
+  {icon:"🌶️",title:"中華・エスニック・スパイス料理",items:[{r:6,t:"w"},{r:8,t:"w"},{r:23,t:"w"},{r:24,t:"w"}]},
+  {icon:"🍗",title:"唐揚げ・惣菜・家飲み",items:[{r:3,t:"w"},{r:11,t:"w"},{r:15,t:"w"},{r:24,t:"w"}]},
+  {icon:"🍬",title:"甘口で飲みやすいもの",items:[{r:7,t:"w"},{r:16,t:"w"},{r:18,t:"w"},{r:19,t:"w"}]},
+  {icon:"🍕",title:"ピザ・パスタ系（白）",items:[{r:2,t:"w"},{r:14,t:"w"},{r:20,t:"w"},{r:25,t:"w"}]}
+];
+const FR=[
+  {icon:"🥩",title:"牛肉・ステーキ・ローストビーフ",items:[{r:3,t:"r"},{r:5,t:"r"},{r:13,t:"r"}]},
+  {icon:"🍖",title:"ハンバーグ・デミグラス・煮込み",items:[{r:1,t:"r"},{r:2,t:"r"},{r:5,t:"r"},{r:13,t:"r"}]},
+  {icon:"🔥",title:"焼肉・BBQ・濃い味の肉料理",items:[{r:7,t:"r"},{r:11,t:"r"},{r:12,t:"r"}]},
+  {icon:"🍕",title:"イタリアン・ピザ・トマトソース（赤）",items:[{r:9,t:"r"},{r:10,t:"r"},{r:13,t:"r"},{r:18,t:"r"}]},
+  {icon:"🐔",title:"鶏肉・豚肉・軽めの肉料理",items:[{r:10,t:"r"},{r:14,t:"r"},{r:15,t:"r"},{r:16,t:"r"}]},
+  {icon:"🍱",title:"和食・甘辛い料理",items:[{r:1,t:"r"},{r:7,t:"r"},{r:14,t:"r"},{r:15,t:"r"}]},
+  {icon:"🧀",title:"チーズ・おつまみ（赤）",items:[{r:6,t:"r"},{r:9,t:"r"},{r:12,t:"r"},{r:13,t:"r"},{r:16,t:"r"}]}
+];
+const MW=[
+  {q:"今日はちょっと贅沢に飲みたい",r:1,t:"w"},
+  {q:"何を食べるか決まっていない",r:2,t:"w"},
+  {q:"家飲みで気軽に飲みたい",r:3,t:"w"},
+  {q:"料理としっかり合わせたい",r:4,t:"w"},
+  {q:"生ハムやチーズで軽く飲みたい",r:5,t:"w"},
+  {q:"甘口でリラックスしたい",r:7,t:"w"},
+  {q:"中華やエスニックに合わせたい",r:8,t:"w"},
+  {q:"魚介を食べる気分",r:9,t:"w"},
+  {q:"さっぱり爽やかに飲みたい",r:10,t:"w"},
+  {q:"デザート感覚で飲みたい",r:16,t:"w"},
+  {q:"チーズやナッツで夜にゆっくり",r:18,t:"w"},
+  {q:"タイ料理・パクチー系の気分",r:23,t:"w"},
+  {q:"ちょっと変わった白を飲みたい",r:24,t:"w"},
+  {q:"シチリアっぽく魚介と飲みたい",r:25,t:"w"}
+];
+const MR=[
+  {q:"何も考えず失敗したくない",r:1,t:"r",reason:"バランスがよく料理を選ばない万能タイプ"},
+  {q:"デミグラス・煮込み気分",r:2,t:"r",reason:"滑らかな渋みと樽感でハンバーグやラザニアに"},
+  {q:"今日は肉を食べるぞ",r:3,t:"r",reason:"牛肉料理向きのしっかり系赤"},
+  {q:"ボルドーっぽい王道感がほしい",r:5,t:"r",reason:"ブラックチェリー、カカオ感でビーフシチューやステーキに"},
+  {q:"甘めで楽しく飲みたい",r:6,t:"r",reason:"フルーティで甘め。ワイン初心者や軽い宅飲みに"},
+  {q:"濃い味の料理とガツンと合わせたい",r:7,t:"r",reason:"凝縮感とタンニンで焼肉・すき焼き系に強い"},
+  {q:"イタリアンを食べる日",r:9,t:"r",reason:"トマトソース、ピザ、パスタと相性がいい王道イタリア赤"},
+  {q:"仕事終わりに気軽に飲みたい",r:10,t:"r",reason:"軽やかな赤系果実で疲れている日でも飲みやすい"},
+  {q:"BBQ・アウトドア飲み",r:11,t:"r",reason:"紙パックで気軽。ベリー、コーヒー感でBBQ向き"},
+  {q:"チーズやおつまみ中心で",r:12,t:"r",reason:"ベリー感とスパイス感でチーズや赤身肉に合わせやすい"},
+  {q:"ちょっと贅沢な家飲みにしたい",r:13,t:"r",reason:"凝縮感とコクがあり普通の家飲みを格上げできる"},
+  {q:"甘辛い和食に合わせたい",r:14,t:"r",reason:"カシス、チョコ、シナモン系で角煮や照り焼きに◎"},
+  {q:"軽めの赤を冷やして飲みたい",r:15,t:"r",reason:"タンニンが穏やかで冷やしても飲みやすい"},
+  {q:"ちょっと上品に飲みたい",r:16,t:"r",reason:"ラズベリーやバニラ、ペッパー感がありエレガント"},
+  {q:"地中海っぽい料理と飲みたい",r:18,t:"r",reason:"ハーブ感とジューシーな果実味でラムやグリル野菜に合う"}
+];
+const PW=[
+  {badge:"万能枠",r:2,reason:"パスタ、魚介、前菜まで幅広く合わせやすい万能タイプ。"},
+  {badge:"濃厚枠",r:1,reason:"樽感とバター感があり、クリーム系やチーズ系に強い一本。"},
+  {badge:"魚介枠",r:9,reason:"酸味・塩味・ミネラル感があり、牡蠣や貝類、カルパッチョに絶妙。"},
+  {badge:"甘口枠",r:7,reason:"やや甘口で飲みやすく、ワイン初心者にも出しやすい。"},
+  {badge:"変化球枠",r:24,reason:"白ワインカテゴリながら渋みと旨味があり、餃子・春巻きにも合う。"}
+];
+const PR=[
+  {badge:"万能枠",r:1,reason:"バランスがよく、和食・洋食・肉料理まで幅広く合わせやすい。"},
+  {badge:"肉料理枠",r:3,reason:"牛肉料理と相性がよく、ステーキやローストビーフに合わせやすい。"},
+  {badge:"イタリアン枠",r:9,reason:"トマトソース、ピザ、パスタに合わせやすい王道イタリア赤。"},
+  {badge:"軽め枠",r:15,reason:"タンニンが穏やかで、鶏肉・魚・きのこ料理にも合わせやすい。"},
+  {badge:"濃厚枠",r:13,reason:"凝縮感とコクがあり、煮込み料理や熟成チーズと相性がよい。"}
+];
+
+/* ── FILTER TAG MAP ── */
+const TAG_SEARCH = {
+  sweet: ["甘口","甘め","マスカット","スイーツ","デザート"],
+  dry:   ["辛口","すっきり","ミネラル","ハーブ","柑橘"],
+  meat:  ["肉","ステーキ","ハンバーグ","焼肉","BBQ","鶏","豚","牛","ローストビーフ","照り焼き"],
+  fish:  ["魚","シーフード","貝","牡蠣","刺身","海老","白身魚","サーモン","魚介"],
+  cheese:["チーズ","カマンベール","ブルーチーズ","生ハム"],
+  easy:  ["家飲み","デイリー","気軽","コンビニ","アウトドア","BBQ"]
+};
+
+/* ── STORAGE ── */
+let curType='all', curQ='', curFilt='all';
+const EK='kaldi_extra';
+const lk=(t,r)=>`kaldi_img_${t}_${r}`;
+const lg=(t,r)=>{try{return localStorage.getItem(lk(t,r))}catch(e){return null}};
+const ls=(t,r,v)=>{try{localStorage.setItem(lk(t,r),v)}catch(e){alert('画像が大きすぎます')}};
+const ld=(t,r)=>{try{localStorage.removeItem(lk(t,r))}catch(e){}};
+const getEx=()=>{try{return JSON.parse(localStorage.getItem(EK)||'[]')}catch(e){return[]}};
+const saveEx=(a)=>{try{localStorage.setItem(EK,JSON.stringify(a))}catch(e){alert('保存できませんでした')}};
+
+function allW(){
+  return[
+    ...WB.map(x=>({...x,_t:'w'})),
+    ...RB.map(x=>({...x,_t:'r'})),
+    ...getEx().map(x=>({...x,_t:x.type,tags:x.tags||[]}))
+  ];
+}
+function rImg(w){return w.img||lg(w._t,w.rank)||''}
+function fW(r){return WB.find(x=>x.rank===r)}
+function fR(r){return RB.find(x=>x.rank===r)}
+function fA(r,t){return t==='w'?fW(r):fR(r)}
+
+/* ── BUILD CARD ── */
+function mkCard(w){
+  const t=w._t, img=rImg(w);
+  const lbl=t==='w'?'白ワイン':'赤ワイン';
+  const tagCls=t==='w'?'tag-w':'tag-r';
+  const tasteChips=(w.taste||'').split('・').slice(0,3).map(s=>
+    `<span class="taste-chip">${s.trim()}</span>`).join('');
+  const imgHtml=img
+    ?`<img src="${img}" alt="${w.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`+
+     `<div class="c-img-fb" style="display:none"><span class="no-img">🍾</span><a href="${w.url}" target="_blank">公式で画像を見る</a></div>`
+    :`<div class="c-img-fb" style="display:flex"><span class="no-img">${t==='w'?'🍾':'🍷'}</span><a href="${w.url}" target="_blank">公式で画像を見る</a></div>`;
+  const sr=[w.name,w.taste,w.pairing,w.mood,w.note||'',(w.tags||[]).join(' ')].join(' ').toLowerCase();
+  const tagMatch=(w.tags||[]).concat([t]).join(' ');
+  return`<div class="wcard" data-type="${t}" data-srch="${sr}" data-tags="${tagMatch}" onclick="openDrawer(this)" style="cursor:pointer">
+<div class="c-img">
+  <span class="c-rank">#${w.rank}</span>
+  <button class="c-heart" onclick="toggleHeart(event,this)" title="お気に入り">♡</button>
+  ${imgHtml}
+</div>
+<div class="c-body">
+  <div class="c-top">
+    <div class="c-name">${w.name}</div>
+    <span class="type-tag ${tagCls}">${lbl}</span>
+  </div>
+  <div class="c-tags">${tasteChips}</div>
+  <div class="c-pairing"><span class="lbl">料理</span>${w.pairing}</div>
+  <div class="c-mood">${w.mood}</div>
+  ${w.note?`<div class="c-note">💡 ${w.note}</div>`:''}
+  <div class="c-footer">
+    <a class="c-link" href="${w.url}" target="_blank" onclick="event.stopPropagation()">公式ページ</a>
+  </div>
+</div>
+<script type="application/json" class="w-data">${JSON.stringify({name:w.name,url:w.url,img:img,taste:w.taste,pairing:w.pairing,mood:w.mood,note:w.note||'',type:t,rank:w.rank})}<\/script>
+</div>`;
+}
+
+function mkRow(w){
+  const t=w._t,lb=t==='w'?'白':'赤',cl=t==='w'?'rw-row':'rr-row';
+  const sr=[w.name,w.taste,w.pairing,w.mood,w.note||'',(w.tags||[]).join(' ')].join(' ').toLowerCase();
+  const tagMatch=(w.tags||[]).concat([t]).join(' ');
+  return`<tr data-type="${t}" data-srch="${sr}" data-tags="${tagMatch}">
+<td class="t-rk"><span class="t-rk-num">${w.rank}</span><span class="t-rk-lbl">${lb}</span></td>
+<td class="t-nm">${w.name}</td>
+<td>${w.taste}</td>
+<td>${w.pairing}</td>
+<td>${w.mood}</td>
+<td><a class="t-lk" href="${w.url}" target="_blank">↗</a></td>
+</tr>`;
+}
+
+function mkFB(cat){
+  const items=cat.items.map(({r,t})=>{
+    const w=fA(r,t);if(!w)return'';
+    return`<div class="cat-item">
+<span class="cat-num c${t}">${w.rank}</span>
+<div class="cat-text"><strong>${t==='w'?'白':'赤'}ワイン ${w.rank}位</strong>${w.name}</div>
+</div>`;
+  }).join('');
+  return`<div class="cat-block">
+<div class="cat-head"><span class="ei">${cat.icon}</span>${cat.title}</div>
+${items}</div>`;
+}
+
+function mkMR(m){
+  const w=fA(m.r,m.t);if(!w)return'';
+  return`<div class="mood-row">
+<div class="mood-num m${m.t}">${w.rank}</div>
+<div class="mood-body">
+<div class="mood-q">${m.q}</div>
+<div class="mood-a">${w.name}</div>
+<div class="mood-r">${m.reason||w.mood}</div>
+</div></div>`;
+}
+
+function mkPC(p,t){
+  const w=fA(p.r,t);if(!w)return'';
+  return`<div class="pick-card p${t}">
+<div class="pick-badge">${t==='w'?'🥂 白':'🍷 赤'} — ${p.badge}</div>
+<div class="pick-rank">第${w.rank}位</div>
+<div class="pick-name">${w.name}</div>
+<div class="pick-reason">${p.reason}</div>
+</div>`;
+}
+
+/* ── RENDER ── */
+function render(){
+  const wines=allW();
+  document.getElementById('cardsGrid').innerHTML=wines.map(mkCard).join('');
+  document.getElementById('tBody').innerHTML=wines.map(mkRow).join('');
+  document.getElementById('foodGrid').innerHTML=[...FW,...FR].map(mkFB).join('');
+  document.getElementById('moodGrid').innerHTML=[...MW,...MR].map(mkMR).join('');
+  document.getElementById('picksGrid').innerHTML=[...PW.map(p=>mkPC(p,'w')),...PR.map(p=>mkPC(p,'r'))].join('');
+  applyF();updateFab();
+}
+
+/* ── FILTER ── */
+function matchFilt(el){
+  if(curFilt==='all') return true;
+  const tags=el.dataset.tags||'';
+  const type=el.dataset.type||'';
+  if(curFilt==='r'||curFilt==='w') return type===curFilt;
+  // keyword filters
+  const kws=TAG_SEARCH[curFilt]||[];
+  const srch=el.dataset.srch||'';
+  return kws.some(k=>srch.includes(k.toLowerCase()))||tags.includes(curFilt);
+}
+
+function applyF(){
+  let n=0;
+  document.querySelectorAll('.wcard').forEach(el=>{
+    const qm=!curQ||el.dataset.srch.includes(curQ);
+    const fm=matchFilt(el);
+    const show=qm&&fm;
+    el.classList.toggle('hidden',!show);
+    if(show)n++;
+  });
+  document.querySelectorAll('#tBody tr').forEach(el=>{
+    const qm=!curQ||el.dataset.srch.includes(curQ);
+    const fm=matchFilt(el);
+    el.classList.toggle('hidden',!(qm&&fm));
+  });
+  document.getElementById('ccount').textContent=` — ${n}本`;
+  document.getElementById('fmeta').textContent=curQ?`"${curQ}" で ${n}件`:(curFilt!=='all'?`${n}本表示中`:'');
+}
+
+function doSearch(){
+  curQ=document.getElementById('srchQ').value.trim().toLowerCase();
+  applyF();
+}
+
+function setChip(btn,filt){
+  curFilt=filt;
+  document.querySelectorAll('.chip').forEach(b=>{
+    b.className='chip';
+    if(b===btn) b.classList.add(filt==='all'?'on':filt==='r'?'on-red':filt==='w'?'on-wht':'on');
+  });
+  applyF();
+}
+
+/* ── DRAWER ── */
+function openDrawer(card){
+  const raw=card.querySelector('.w-data');
+  if(!raw)return;
+  const d=JSON.parse(raw.textContent);
+  const tagCls=d.type==='w'?'tag-w':'tag-r';
+  const lbl=d.type==='w'?'白ワイン':'赤ワイン';
+  const imgHtml=d.img
+    ?`<img src="${d.img}" alt="${d.name}">`
+    :`<span style="font-size:44px;opacity:.2">${d.type==='w'?'🍾':'🍷'}</span>`;
+  document.getElementById('drawerContent').innerHTML=`
+<button class="drawer-close" onclick="closeDrawer()">✕</button>
+<div class="drawer-img">${imgHtml}</div>
+<div class="drawer-type"><span class="type-tag ${tagCls}">${lbl}</span></div>
+<div class="drawer-name">#${d.rank} ${d.name}</div>
+<div class="drawer-section">
+  <div class="drawer-label">味わい</div>
+  <div class="drawer-value">${d.taste}</div>
+</div>
+<div class="drawer-section">
+  <div class="drawer-label">おすすめ料理</div>
+  <div class="drawer-value">${d.pairing}</div>
+</div>
+<div class="drawer-section">
+  <div class="drawer-label">おすすめシーン</div>
+  <div class="drawer-value">${d.mood}</div>
+</div>
+${d.note?`<div class="drawer-section"><div class="drawer-label">ひとこと</div><div class="drawer-value">${d.note}</div></div>`:''}
+<a class="drawer-cta" href="${d.url}" target="_blank">カルディ公式ページを見る</a>`;
+  document.getElementById('drawerOv').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeDrawer(){document.getElementById('drawerOv').classList.remove('open');document.body.style.overflow='';}
+function drawerOvCk(e){if(e.target===document.getElementById('drawerOv'))closeDrawer();}
+
+/* ── HEART ── */
+function toggleHeart(e,btn){
+  e.stopPropagation();
+  btn.classList.toggle('liked');
+  btn.textContent=btn.classList.contains('liked')?'♥':'♡';
+}
+
+/* ── ADMIN ── */
+let efImg='',curTab=0;
+function openAdm(){buildAdm();document.getElementById('admOv').classList.add('open');document.body.style.overflow='hidden';}
+function closeAdm(){document.getElementById('admOv').classList.remove('open');document.body.style.overflow='';render();}
+function admOvCk(e){if(e.target===document.getElementById('admOv'))closeAdm();}
+function showTab(i,btn){
+  curTab=i;
+  document.querySelectorAll('.adm-tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  ['tab0','tab1','tab2'].forEach((id,j)=>document.getElementById(id).style.display=j===i?'':'none');
+  if(i===2)buildEL();
+}
+function buildAdm(){
+  const noImg=[...WB.filter(w=>!w.img).map(w=>({...w,_t:'w'})),...getEx().filter(w=>!w.img).map(w=>({...w,_t:w.type}))];
+  document.getElementById('tab0').innerHTML=noImg.length===0
+    ?'<div style="padding:24px;text-align:center;color:var(--tx3);font-size:13px">画像未登録のワインはありません 🎉</div>'
+    :noImg.map(w=>{
+      const st=lg(w._t,w.rank),done=!!st;
+      const lb=w._t==='w'?'🥂 白':'🍷 赤';
+      const th=st?`<img src="${st}" alt="">`:(w._t==='w'?'🍾':'🍷');
+      return`<div class="irow ${done?'done':''}" id="ir-${w._t}-${w.rank}">
+<div class="ithumb">${th}</div>
+<div class="iinfo"><div class="irk">${lb} #${w.rank}</div><div class="inm">${w.name}</div><div class="ist ${done?'ok':''}">${done?'✓ 登録済み':'未登録'}</div></div>
+<div class="iacts">
+<button class="iubtn" onclick="trUp('${w._t}',${w.rank})">${done?'変更':'登録'}</button>
+${done?`<button class="idel" onclick="delI('${w._t}',${w.rank})">削除</button>`:''}
+</div>
+<input type="file" accept="image/*" class="hfile" id="hf-${w._t}-${w.rank}" onchange="hImg(event,'${w._t}',${w.rank})">
+</div>`;
+    }).join('');
+  if(curTab===2)buildEL();
+}
+function trUp(t,r){document.getElementById(`hf-${t}-${r}`).click();}
+function hImg(e,t,r){const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=ev=>{ls(t,r,ev.target.result);buildAdm();};rd.readAsDataURL(f);}
+function delI(t,r){if(!confirm('削除しますか？'))return;ld(t,r);buildAdm();}
+function buildEL(){
+  const all=[...WB.map(w=>({...w,_t:'w'})),...RB.map(w=>({...w,_t:'r'})),...getEx().map(w=>({...w,_t:w.type}))];
+  document.getElementById('editList').innerHTML=all.map(w=>`
+<div class="irow">
+<div class="iinfo" style="flex:1"><div class="irk">${w._t==='w'?'🥂 白':'🍷 赤'} #${w.rank}</div><div class="inm">${w.name}</div><div class="ist">${w.taste}</div></div>
+${!(WB.includes(w)||RB.includes(w))?`<button class="idel" onclick="delEx('${w._t}',${w.rank})">削除</button>`:'<span style="font-size:10px;color:var(--tx3)">固定</span>'}
+</div>`).join('');
+}
+function delEx(t,r){
+  if(!confirm('削除しますか？'))return;
+  saveEx(getEx().filter(w=>!(w.type===t&&w.rank===Number(r))));buildEL();
+}
+function efPrev(e){
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();rd.onload=ev=>{efImg=ev.target.result;document.getElementById('ef-prev').innerHTML=`<img src="${efImg}" alt="">`;};rd.readAsDataURL(f);
+}
+function efSave(){
+  const type=document.getElementById('ef-type').value;
+  const rank=parseInt(document.getElementById('ef-rank').value);
+  const name=document.getElementById('ef-name').value.trim();
+  const url=document.getElementById('ef-url').value.trim();
+  const taste=document.getElementById('ef-taste').value.trim();
+  const pair=document.getElementById('ef-pairing').value.trim();
+  const mood=document.getElementById('ef-mood').value.trim();
+  const note=document.getElementById('ef-note').value.trim();
+  if(!name||!rank){alert('ワイン名と順位は必須です');return;}
+  const entry={type,rank,name,url,taste,pairing:pair,mood,note,img:'',tags:[]};
+  const ex=getEx();const idx=ex.findIndex(w=>w.type===type&&w.rank===rank);
+  if(idx>=0)ex[idx]=entry;else ex.push(entry);
+  saveEx(ex);
+  if(efImg)ls(type,rank,efImg);
+  efReset();alert(`「${name}」を追加しました！`);render();
+}
+function efReset(){
+  ['ef-rank','ef-name','ef-url','ef-taste'].forEach(id=>document.getElementById(id).value='');
+  ['ef-pairing','ef-mood','ef-note'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ef-prev').innerHTML='🍾';
+  document.getElementById('ef-file').value='';efImg='';
+}
+function clearAll(){
+  if(!confirm('追加データと登録画像を全て削除しますか？'))return;
+  try{const keys=[];for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i));keys.filter(k=>k.startsWith('kaldi_')).forEach(k=>localStorage.removeItem(k));}catch(e){}
+  buildAdm();render();
+}
+function updateFab(){
+  const n=[...WB.filter(w=>!w.img&&!lg('w',w.rank)),...getEx().filter(w=>!w.img&&!lg(w.type,w.rank))].length;
+  const d=document.getElementById('fabDot');if(d)d.classList.toggle('pend',n>0);
+}
+
+render();
+document.addEventListener('touchstart',()=>{},{passive:true});
+</script>
+</body>
+</html>
